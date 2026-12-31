@@ -22,7 +22,7 @@ Pure Python standard library. No pip packages, no database, no build step.
 | Path tools | "Path" per row / "Copy path" in the toolbar copies the absolute VPS path (e.g. `/root/project/report.pdf`) |
 | Deep links | `?dir=root/project` opens straight into that folder — share it inside your tailnet |
 | Security | Password login (HttpOnly cookie), path-traversal blocked, bind address = Tailscale IP only, change-password from the UI |
-| Stats | Live storage usage in the header |
+| Stats | Header pill **Disk Use : N%** (green / amber ≥75% / red ≥90%) with used + free space |
 
 ---
 
