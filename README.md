@@ -2,6 +2,8 @@
 
 Private cloud storage for your VPS — **upload, download, browse and edit files** from a clean web UI, reachable **only over your Tailscale network**.
 
+The UI brands itself with the machine's hostname — e.g. **CloudVault-luma-lightvela-120127** — so several VPS installs are easy to tell apart in the browser. Override it with `CV_HOSTNAME` or the `"name"` key in `config.json`.
+
 Pure Python standard library. No pip packages, no database, no build step.
 
 ![CloudVault UI](docs/screenshot.png)
@@ -65,6 +67,7 @@ sudo CV_FORCE_CONFIG=1 bash setup.sh             # regenerate config.json (new p
 | `CV_ROOT` | `/` | folder exposed in the UI |
 | `CV_PASSWORD` | random | login password |
 | `CV_INSTALL_DIR` | `/opt/cloudvault` | install path |
+| `CV_HOSTNAME` | system hostname | brand suffix: `CloudVault-<name>` |
 
 > Because the default root is `/`, the UI can browse and edit the **whole VPS filesystem** (`/etc`, `/root`, `/var`, …). `/proc`, `/sys`, `/dev`, `/run` are hidden. Set `CV_ROOT=/root` (or any folder) to limit scope, then `systemctl restart cloudvault`.
 

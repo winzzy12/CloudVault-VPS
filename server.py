@@ -12,6 +12,7 @@ import mimetypes
 import os
 import secrets
 import shutil
+import socket
 import sys
 import time
 import urllib.parse
@@ -58,6 +59,8 @@ def load_config():
 
 
 CFG = load_config()
+HOSTNAME = CFG.get("name") or os.environ.get("CV_HOSTNAME") or socket.gethostname()
+APP_NAME = f"CloudVault-{HOSTNAME}"
 ROOT = Path(os.environ.get("CV_ROOT") or CFG.get("root") or "/").resolve()
 if str(ROOT) != "/":
     ROOT.mkdir(parents=True, exist_ok=True)
@@ -282,6 +285,7 @@ class Handler(BaseHTTPRequestHandler):
     def serve_index(self):
         f = STATIC / "index.html"
         data = f.read_bytes() if f.exists() else b"<h1>CloudVault</h1>"
+        data = data.replace(b"{{CV_NAME}}", APP_NAME.encode("utf-8"))
         self._send(200, data, "text/html; charset=utf-8")
 
     def serve_static(self, path: str):
